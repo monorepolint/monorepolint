@@ -20,9 +20,6 @@
       "path": "../core"
     },
     {
-      "path": "../internal-mrl-config"
-    },
-    {
       "path": "../rules"
     },
     {
