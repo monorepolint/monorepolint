@@ -3,10 +3,10 @@ import { coverageConfigDefaults, defaultExclude, defineProject } from "vitest/co
 export default defineProject({
   test: {
     exclude: [...defaultExclude, "**/build/**"],
+    pool: "forks",
     coverage: {
       provider: "v8",
       enabled: true,
-      pool: "forks",
       exclude: [...coverageConfigDefaults.exclude, "vitest.config.*"],
     },
   },
