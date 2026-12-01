@@ -15,7 +15,6 @@
   /* Brand colors based on logo theme */
   --ifm-color-primary: var(--ea-blue);
 
-
   /* Background and surface colors */
   --ifm-background-color: var(--ea-beige);
   --ifm-background-surface-color: var(--ea-blue);
@@ -27,7 +26,6 @@
 
   --ifm-navbar-link-hover-color: var(--ea-beige);
 
-
   --ifm-code-font-size: 95%;
 
   .hero {
@@ -36,12 +34,11 @@
   }
 }
 
-html[data-theme='dark'] {
+html[data-theme="dark"] {
   /* --ifm-navbar-link-color: #f5e6d3; */
   --ifm-font-color-base: #f3efeb;
   --ifm-color-primary: var(--ea-blue3);
   --ifm-menu-color: var(--ea-beige);
-
 
   /* --ifm-code-background: #f5e6d3; */
 
@@ -49,15 +46,12 @@ html[data-theme='dark'] {
     --ifm-hero-background-color: var(--ea-blue);
     --ifm-hero-text-color: #f5e6d3;
   }
-
 }
 
 .hero {
   .button.button--secondary.button--outline:not(.button--active):not(:hover) {
     --ifm-font-color-base: var(--ifm-color-secondary-darker);
   }
-
-
 }
 
 .docusaurus-highlight-code-line {

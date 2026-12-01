@@ -29,10 +29,10 @@
     "clean": "turbo clean && rm -rf node_modules && pnpm install",
     "compile:fast": "cd packages/all; tsc --build",
     "compile:watch": "cd packages/all; tsc --build --watch",
-    "fix:lint:format": "dprint fmt 'packages/*/src/**/*.{ts,tsx,less}'",
+    "fix:lint:format": "dprint fmt 'packages/*/src/**/*.{ts,tsx,less,css}'",
     "fix:lint:monorepolint": "pnpm exec monorepolint check --fix",
     "lint": "pnpm run --workspace-concurrency 1 '/^lint:.*/'",
-    "lint:format": "dprint check 'packages/*/src/**/*.{ts,tsx,less}'",
+    "lint:format": "dprint check 'packages/*/src/**/*.{ts,tsx,less,css}'",
     "lint:monorepolint": "monorepolint check --verbose",
     "prepack": "turbo clean && pnpm install && turbo check",
     "prepare": "husky",
@@ -69,7 +69,7 @@
     "fsevents": "^2.3.3"
   },
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.22.1"
   },
   "packageManager": "pnpm@10.15.0",
   "pnpm": {
