@@ -32,6 +32,7 @@ jobs:
       - run: pnpm install
 
       - name: Create Release Pull Request
+        id: changesets
         uses: changesets/action@v2
         with:
           pr-title: "🦋 Changeset release"
@@ -39,3 +40,12 @@ jobs:
           create-github-releases: true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      # With no pending changesets the action ran the publish. A re-run after a
+      # partial publish skips the packages already on npm and never creates
+      # their tags or GitHub releases, so check that everything is there.
+      - name: Verify the release is complete
+        if: steps.changesets.outputs.has-changesets == 'false'
+        run: node scripts/verify-published.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
