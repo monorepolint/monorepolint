@@ -62,10 +62,10 @@ export const config: ConfigFn = (_context) => {
 export default defineProject({
   test: {
     exclude: [...defaultExclude, "**/build/**"],
+    pool: "forks",
     coverage: {
       provider: "v8",
       enabled: true,
-      pool: "forks",
       exclude: [...coverageConfigDefaults.exclude, "vitest.config.*"],
     },
   },
@@ -109,6 +109,9 @@ export default defineProject({
             },
           },
         },
+        // docs is a private Docusaurus site with no build/js output and no
+        // published consumers.
+        excludePackages: [DOCS],
       }),
       // Allowlist what ships to npm: build output plus CHANGELOG.md.
       // package.json, README and LICENSE are always included by the packer.
