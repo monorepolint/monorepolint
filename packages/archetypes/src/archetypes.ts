@@ -9,7 +9,8 @@ export interface Archetypes {
     packages: string[],
     options: ArchetypeConfig,
   ): Archetypes;
-  buildRules(): RuleModule[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  buildRules(): RuleModule<any>[];
 }
 
 export type ArchetypeRulesProvider<T extends ArchetypeConfig> = (
@@ -18,7 +19,11 @@ export type ArchetypeRulesProvider<T extends ArchetypeConfig> = (
     "includePackages" | "excludePackages"
   >,
   options: T,
-) => RuleModule[];
+  // `any`, not `unknown`: RuleModule's options type is contravariant (through
+  // validateOptions), so RuleModule<SomeOptions> is not a RuleModule<unknown>.
+  // This matches Config["rules"].
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+) => RuleModule<any>[];
 
 export interface ArchetypesOptions<T extends ArchetypeConfig> {
   unmatched: T | "skip" | "error";

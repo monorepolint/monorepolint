@@ -30,7 +30,8 @@ export class ArchetypesImpl<T extends ArchetypeConfig> implements Archetypes {
     return this;
   }
 
-  buildRules(): RuleModule[] {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  buildRules(): RuleModule<any>[] {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const rules: RuleModule<any>[] = [];
     for (const [_name, { packages, options }] of this.archetypes.entries()) {
