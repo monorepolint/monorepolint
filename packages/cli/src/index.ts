@@ -40,6 +40,7 @@ export default function run() {
     )
     .demandCommand(1, "At least one command required")
     .strictCommands()
+    .version(getVersion())
     .help()
     .showHelpOnFail(true)
     .parse();

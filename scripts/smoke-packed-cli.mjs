@@ -140,6 +140,16 @@ function main() {
         throw new StepError(`run ${bin} failed: --help output lacks the check command:\n${out}`);
       }
       console.log(`${bin} --help: ok`);
+
+      const expectedVersion = byName.get(ENTRY).pkg.version;
+      const version = run(`run ${bin} --version`, binPath, ["--version"], installDir).trim();
+      if (version !== expectedVersion) {
+        const printed = JSON.stringify(version);
+        throw new StepError(
+          `run ${bin} --version failed: printed ${printed}, expected ${expectedVersion}`,
+        );
+      }
+      console.log(`${bin} --version: ok (${version})`);
     }
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
