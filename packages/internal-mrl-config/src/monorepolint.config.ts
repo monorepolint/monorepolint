@@ -10,8 +10,6 @@ import * as Rules from "@monorepolint/rules";
 import { REMOVE } from "@monorepolint/rules";
 import { spawnSync } from "node:child_process";
 
-const META_PACKAGES = ["monorepolint"];
-
 const DOCS = "@monorepolint/docs";
 
 const CLI = "@monorepolint/cli";
@@ -91,22 +89,7 @@ export default defineProject({
             test: "vitest run --passWithNoTests",
           },
         },
-        excludePackages: [DOCS, ...META_PACKAGES],
-      }),
-      Rules.packageScript({
-        options: {
-          scripts: {
-            clean: DELETE_SCRIPT_ENTRTY,
-            "compile-typescript": DELETE_SCRIPT_ENTRTY,
-            "lint:typescript": DELETE_SCRIPT_ENTRTY,
-            jest: DELETE_SCRIPT_ENTRTY, // this syntax needs work :(
-            "jest:watch": DELETE_SCRIPT_ENTRTY,
-            lint: DELETE_SCRIPT_ENTRTY,
-            "test:watch": DELETE_SCRIPT_ENTRTY,
-            test: DELETE_SCRIPT_ENTRTY,
-          },
-        },
-        includePackages: [...META_PACKAGES],
+        excludePackages: [DOCS],
       }),
       Rules.packageEntry({
         options: {

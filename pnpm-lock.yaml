@@ -105,9 +105,6 @@ importers:
       '@monorepolint/core':
         specifier: workspace:^
         version: link:../core
-      '@monorepolint/internal-mrl-config':
-        specifier: workspace:*
-        version: link:../internal-mrl-config
       '@monorepolint/rules':
         specifier: workspace:^
         version: link:../rules

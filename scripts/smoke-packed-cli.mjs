@@ -1,10 +1,13 @@
-// Smoke-tests the published shape of @monorepolint/cli.
+// Smoke-tests the published shape of @monorepolint/cli and the `monorepolint`
+// meta-package.
 //
-// Packs @monorepolint/cli and every workspace package it depends on
-// (transitively), installs all of those tarballs together into a temp project
-// with npm, checks that npm used the local tarballs rather than registry
-// copies, and then runs each bin through its installed node_modules/.bin link
-// so the shebang line is exercised exactly as an end user would hit it.
+// Packs both and every workspace package they depend on (transitively),
+// checks that none of those is private (a private package is never published,
+// so depending on one breaks installs from npm), installs all of the tarballs
+// together into a temp project with npm, and checks that npm used the local
+// tarballs rather than registry copies. It then runs each cli bin through its
+// installed node_modules/.bin link, so the shebang line is exercised exactly as
+// an end user would hit it, and imports the meta-package's entry points.
 //
 // Run it after building (e.g. after `pnpm run ci`). Exits non-zero, printing
 // the failing step's output, if any step fails.
@@ -19,6 +22,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ENTRY = "@monorepolint/cli";
+const META = "monorepolint";
+// Entry points of META that users import, e.g. `import * as Rules from "monorepolint/rules"`.
+const META_IMPORTS = [META, `${META}/config`, `${META}/core`, `${META}/rules`, `${META}/utils`];
 
 class StepError extends Error {}
 
@@ -53,9 +59,9 @@ function readWorkspacePackages() {
   return byName;
 }
 
-function collectWorkspaceClosure(byName, entry) {
+function collectWorkspaceClosure(byName, entries) {
   const seen = new Set();
-  const queue = [entry];
+  const queue = [...entries];
   while (queue.length > 0) {
     const name = queue.shift();
     if (seen.has(name)) continue;
@@ -108,7 +114,13 @@ function verifyLocalInstall(byName, names, installDir) {
 
 function main() {
   const byName = readWorkspacePackages();
-  const names = collectWorkspaceClosure(byName, ENTRY);
+  const names = collectWorkspaceClosure(byName, [ENTRY, META]);
+  const privateNames = names.filter((name) => byName.get(name).pkg.private);
+  if (privateNames.length > 0) {
+    throw new StepError(
+      `resolve deps failed: published packages depend on private ${privateNames.join(", ")}`,
+    );
+  }
   console.log(`Packing: ${names.join(", ")}`);
 
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "mrl-smoke-"));
@@ -151,6 +163,21 @@ function main() {
       }
       console.log(`${bin} --version: ok (${version})`);
     }
+
+    // `monorepolint` and `monorepolint/config` re-export only types, so for
+    // those a clean import is the check.
+    for (const specifier of META_IMPORTS) {
+      run(`import ${specifier}`, "node", [
+        "--input-type=module",
+        "-e",
+        `await import(${JSON.stringify(specifier)});`,
+      ], installDir);
+      console.log(`import ${specifier}: ok`);
+    }
+    const rulesCheck = `const { packageEntry } = await import("${META}/rules");`
+      + `if (typeof packageEntry !== "function") throw new Error("packageEntry is missing");`;
+    run(`use ${META}/rules`, "node", ["--input-type=module", "-e", rulesCheck], installDir);
+    console.log(`${META}/rules exports packageEntry: ok`);
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
@@ -158,7 +185,7 @@ function main() {
 
 try {
   main();
-  console.log("Packed CLI smoke test passed.");
+  console.log("Packed package smoke test passed.");
 } catch (e) {
   console.error(e instanceof StepError ? e.message : e);
   process.exitCode = 1;

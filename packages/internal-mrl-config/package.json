@@ -14,6 +14,7 @@
       "import": "./build/js/public/*.js"
     }
   },
+  "private": true,
   "engines": {
     "node": ">=22.13"
   },

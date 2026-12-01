@@ -2,6 +2,7 @@
   "name": "monorepolint",
   "version": "0.6.0-alpha.6",
   "license": "MIT",
+  "type": "module",
   "exports": {
     ".": {
       "types": "./build/types/index.d.ts",
@@ -20,12 +21,18 @@
     "build/types",
     "CHANGELOG.md"
   ],
-  "scripts": {},
+  "scripts": {
+    "clean": "rm -rf build dist lib node_modules *.tgz tsconfig.tsbuildinfo",
+    "compile-typescript": "tsc --build",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest --passWithNoTests",
+    "transpile-typescript": "tsup --config ../../tsup.config.cjs"
+  },
   "dependencies": {
     "@monorepolint/cli": "workspace:^",
     "@monorepolint/config": "workspace:^",
     "@monorepolint/core": "workspace:^",
-    "@monorepolint/internal-mrl-config": "workspace:*",
     "@monorepolint/rules": "workspace:^",
     "@monorepolint/utils": "workspace:^"
   },
