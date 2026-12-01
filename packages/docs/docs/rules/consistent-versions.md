@@ -3,7 +3,7 @@ title: consistentVersions
 ---
 
 Ensure that all packages use the same version of a dependency, when present in either `dependencies` or `devDependencies`.
-Note that this is different from [require-dependency](#require-dependency) which will require the dependency to exist
+Note that this is different from [requireDependency](./require-dependency.md) which will require the dependency to exist
 for all packages, not just enforce consistent versions when present.
 
 ### Options
