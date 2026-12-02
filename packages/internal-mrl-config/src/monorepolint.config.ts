@@ -113,6 +113,19 @@ export default defineProject({
         // published consumers.
         excludePackages: [DOCS],
       }),
+      // npm trusted publishing rejects a publish unless repository.url
+      // matches the GitHub repository the workflow runs in.
+      Rules.packageEntry({
+        options: {
+          entries: {
+            repository: {
+              type: "git",
+              url: "git+https://github.com/monorepolint/monorepolint.git",
+            },
+          },
+        },
+        excludePackages: [DOCS],
+      }),
       // Allowlist what ships to npm: build output plus CHANGELOG.md.
       // package.json, README and LICENSE are always included by the packer.
       Rules.packageEntry({

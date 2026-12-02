@@ -12,6 +12,9 @@ jobs:
     name: Release
     timeout-minutes: 15
     runs-on: ubuntu-latest
+    # The npm trusted publishers name this environment, and only main may
+    # deploy to it, so a workflow run on any other branch cannot publish.
+    environment: npm-publish
     permissions:
       contents: write
       pull-requests: write

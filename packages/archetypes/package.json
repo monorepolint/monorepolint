@@ -50,5 +50,9 @@
   "publishConfig": {
     "access": "public"
   },
-  "gitHead": "74320e31cfce7555aece7a98d71d01d2f329be0f"
+  "gitHead": "74320e31cfce7555aece7a98d71d01d2f329be0f",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monorepolint/monorepolint.git"
+  }
 }
