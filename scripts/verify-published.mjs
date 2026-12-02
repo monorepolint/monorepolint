@@ -93,18 +93,16 @@ async function main() {
   const { packages } = await getPackages(process.cwd());
   const packageJsons = packages.map((pkg) => pkg.packageJson);
 
-  // A version published seconds ago can take a moment to show up in the
-  // registry, so retry before failing.
-  const attempts = 6;
-  const delayMs = 10_000;
-  let missing = [];
-  for (let attempt = 1; attempt <= attempts; attempt++) {
+  // A version published moments ago can take minutes to show up in the
+  // registry: on the first trusted publish (0.6.0-alpha.7) the last two
+  // packages took over 2 minutes. Keep retrying for up to 5 minutes.
+  const deadline = Date.now() + 5 * 60_000;
+  const delayMs = 15_000;
+  let missing = await findMissing(packageJsons, liveChecks);
+  while (missing.length > 0 && Date.now() + delayMs < deadline) {
+    console.error(`verify-published: ${missing.length} missing, retrying in ${delayMs / 1000}s`);
+    await sleep(delayMs);
     missing = await findMissing(packageJsons, liveChecks);
-    if (missing.length === 0) break;
-    if (attempt < attempts) {
-      console.error(`verify-published: ${missing.length} missing, retrying in ${delayMs / 1000}s`);
-      await sleep(delayMs);
-    }
   }
 
   if (missing.length > 0) {
