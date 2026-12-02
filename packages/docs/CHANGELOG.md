@@ -1,5 +1,12 @@
 # @monorepolint/docs
 
+## 0.6.0-alpha.7
+
+### Patch Changes
+
+- f069f79: Fix remaining broken examples in the archetypes guide and fileContents rule docs
+- e3d76bd: Fix archetypes guide and fileContents examples in docs
+
 ## 0.6.0-alpha.6
 
 ### Minor Changes
