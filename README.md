@@ -152,7 +152,7 @@ export default {
 3. Test your changes:
 
    ```sh
-   pnpm ci
+   pnpm run ci
    ```
 
 4. Submit a pull request
