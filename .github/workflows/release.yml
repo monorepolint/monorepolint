@@ -12,9 +12,15 @@ jobs:
     name: Release
     timeout-minutes: 15
     runs-on: ubuntu-latest
+    # The npm trusted publishers name this environment, and only main may
+    # deploy to it, so a workflow run on any other branch cannot publish.
+    environment: npm-publish
     permissions:
       contents: write
       pull-requests: write
+      # npm trusted publishing: `pnpm publish` exchanges the job's OIDC token
+      # for a short-lived publish token, so no NPM_TOKEN secret is needed.
+      id-token: write
     steps:
       - uses: actions/checkout@v6
 
@@ -25,9 +31,8 @@ jobs:
         with:
           node-version: 22
           cache: "pnpm"
-          # changesets/action v2 no longer writes an .npmrc from NPM_TOKEN.
-          # setup-node writes one that reads the token from NODE_AUTH_TOKEN.
-          registry-url: "https://registry.npmjs.org"
+          # No registry-url: setup-node would write an .npmrc that reads a token
+          # from NODE_AUTH_TOKEN, and trusted publishing must not use a token.
 
       - run: pnpm install
 
@@ -38,8 +43,6 @@ jobs:
           pr-title: "🦋 Changeset release"
           publish-script: pnpm ci:publish
           create-github-releases: true
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # With no pending changesets the action ran the publish. A re-run after a
       # partial publish skips the packages already on npm and never creates
